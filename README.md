@@ -21,3 +21,7 @@
 ## 图标来源
 
 Icons by [Streamline](https://www.streamlinehq.com/)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权。[原始图标仓库](https://github.com/webalys-hq/streamline-vectors/tree/52d750c9ce051e51cb181b7a78932120c48541d0) 提供 Flex Remix 矢量图形。本站保留原始 SVG，另加中文名称、用途分类和搜索词。使用图标时请保留相应署名和授权链接。
+
+## 自制补充图标
+
+「导航与操作」中的「朋友·面性」和「朋友·线形」为本站自绘的双人头像，均采用 14 × 14 画布。面性版适合导航选中态，线形版适合未选中态。两枚图标的文件名分别为 `friends-solid.svg` 和 `friends-line.svg`，可在图库搜索「朋友」找到。

@@ -1,4 +1,5 @@
 const dict={
+ 好友面性:"朋友·面性",好友线形:"朋友·线形",好友线性:"朋友·线形",朋友线性:"朋友·线形",朋友线形:"朋友·线形",朋友面性:"朋友·面性",线性:"线形",双人:"friends",
  游戏:'game gaming console controller joystick dice arcade',手柄:'controller gamepad game-pad joystick',游戏手柄:'controller gamepad game-pad joystick',
  智能:'ai artificial robot sparkle',人工智能:'ai artificial robot',生成:'generate spark magic wand',ai生成:'ai generate spark magic wand',闪光:'spark magic star',
  搜索:'search magnif find',查找:'search magnif find',放大镜:'magnif search',首页:'home house',主页:'home house',房子:'home house',用户:'user person profile account',我的:'profile user account',头像:'avatar profile user person',个人:'profile user person',好友:'friend user people group',设置:'settings gear cog preferences',更多:'ellipsis dots more menu',菜单:'menu list hamburger',
