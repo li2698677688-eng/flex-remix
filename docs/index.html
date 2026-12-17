@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="浏览 Streamline Flex Remix 图标，按用途查找并复制 SVG。和团队一起收集缺失的图标。">
+<title>Flex Remix 图标库</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="search.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="17" rx="3"/><rect x="8" y="2" width="8" height="5" rx="2" fill="white"/><path d="M8 12h8M8 16h5"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="2" y="2" width="8.5" height="8.5" rx="2"/><rect x="13.5" y="2" width="8.5" height="8.5" rx="2"/><rect x="2" y="13.5" width="8.5" height="8.5" rx="2"/><rect x="13.5" y="13.5" width="8.5" height="8.5" rx="2"/></g></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></symbol>
+ <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8.4 8.4 0 1 0-.9 6M20 4v6h-6"/></symbol>
+</svg>
+<header>
+ <a class="brand" href="#all" aria-label="Flex Remix 全部图标"><img src="mark.svg" alt="">Flex Remix</a>
+ <div class="tools">
+  <label class="search"><svg><use href="#find"/></svg><input type="search" id="query" aria-label="搜索图标" placeholder="搜索图标、分类或英文名称" autocomplete="off"><kbd id="shortcut">⌘ K</kbd></label>
+  <a id="queue" class="btn" href="#missing"><svg><use href="#list"/></svg>缺图清单<span id="pending" hidden></span></a>
+  <button class="primary" data-record><svg><use href="#plus"/></svg>记录缺图</button>
+ </div>
+</header>
+<div class="layout">
+ <aside>
+  <nav id="nav" aria-label="按用途浏览"></nav>
+  <footer><a href="https://www.streamlinehq.com/" target="_blank" rel="noopener">Icons by Streamline</a><span>·</span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></footer>
+ </aside>
+ <main id="main">
+  <div id="library">
+   <div class="controls">
+    <div class="row"><h1 id="heading">全部图标</h1><select id="topic" aria-label="图标分类"></select><span id="count" class="muted" role="status"></span></div>
+    <label class="scale"><span>图标大小</span><input id="size" type="range" aria-label="图标大小" min="20" max="56" step="4" value="32"><output for="size" id="pixels">32 px</output></label>
+   </div>
+   <div id="groups"></div>
+   <div id="empty" class="empty" hidden>
+    <svg><use href="#find"/></svg><h2>没找到匹配的图标</h2>
+    <p id="emptyHint"></p><div class="row"><button id="reset">查看全部图标</button><button class="primary" data-record>记录缺图</button></div>
+   </div>
+   <p id="loadError" hidden>图标数据加载失败，请重新打开本页。</p>
+  </div>
+  <section id="requests" hidden>
+   <div class="row between"><h1>缺图清单</h1><a href="#all" id="return">返回图标库</a></div>
+   <p class="muted">团队共用的公开记录，来自 <a id="issues" target="_blank" rel="noopener">GitHub Issues <svg><use href="#out"/></svg></a></p>
+   <div class="filters">
+    <div class="row" role="group" aria-label="处理状态">
+     <button id="openList" aria-pressed="true">待补齐</button>
+     <button id="doneList" aria-pressed="false">已补齐</button>
+    </div>
+    <div class="row">
+     <button id="sync" aria-label="刷新清单" title="刷新清单"><svg><use href="#refresh"/></svg></button>
+     <button id="copyList" disabled><svg><use href="#copy"/></svg>复制清单</button>
+     <button id="export" disabled><svg><use href="#down"/></svg>导出 CSV</button>
+    </div>
+   </div>
+   <p id="syncStatus" role="status"></p>
+   <div id="records"></div>
+   <div class="empty" id="noRecords" hidden><svg><use href="#list"/></svg><h2></h2><p></p><button data-record class="primary">记录缺图</button></div>
+   <p id="workflow" class="muted" hidden>补齐后，打开对应的 GitHub 记录并标为已完成，刷新后即可归档。</p>
+  </section>
+  <footer class="mobile"><a href="https://www.streamlinehq.com/">Icons by Streamline</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+ </main>
+</div>
+<dialog id="detail" aria-labelledby="iconName">
+ <div class="row between"><span id="iconTopic" class="muted"></span><button class="close" aria-label="关闭"><svg><use href="#x"/></svg></button></div>
+ <div class="art"><img id="art" alt=""></div>
+ <h2 id="iconName"></h2><p class="muted filename" id="filename"></p>
+ <div class="actions"><button id="copySvg" class="primary"><svg><use href="#copy"/></svg>复制 SVG</button><a class="btn" id="download" download><svg><use href="#down"/></svg>下载 SVG</a></div>
+ <p class="credit">Icons by <a href="https://www.streamlinehq.com/" target="_blank" rel="noopener">Streamline</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+</dialog>
+<dialog id="editor" aria-labelledby="formTitle">
+ <form id="form">
+  <div class="row between"><h2 id="formTitle">记录缺图</h2><button class="close" type="button" aria-label="关闭"><svg><use href="#x"/></svg></button></div>
+  <label>图标名称<input id="need" maxlength="60" placeholder="例如，双人语音房" required autocomplete="off" autofocus></label>
+  <div id="similar" hidden aria-live="polite"></div>
+  <label>用途分类<select id="kind"></select></label>
+  <label>使用场景 <span class="muted">选填</span><textarea id="notes" maxlength="200" rows="3" placeholder="用在哪个页面？希望图标表达什么？"></textarea></label>
+  <p class="muted" id="privacy">将在 GitHub 打开预填的公开记录。登录并点击「Create」后才会加入团队清单。请勿填写敏感信息。</p>
+  <div class="actions"><button type="button" class="cancel">取消</button><button type="submit" class="primary" aria-describedby="privacy">去 GitHub 提交 <svg><use href="#out"/></svg></button></div>
+ </form>
+</dialog>
+<dialog id="fallback" aria-labelledby="manualTitle"><div class="row between"><h2 id="manualTitle">请手动复制</h2><button class="close" aria-label="关闭"><svg><use href="#x"/></svg></button></div><textarea readonly rows="7" aria-label="待复制内容"></textarea></dialog>
+<div id="toast" role="status"></div>
+<noscript>请开启 JavaScript 后浏览图标。</noscript>
+</body>
+</html>
