@@ -44,7 +44,7 @@ for(const group of topics){
  for(const icon of group.icons){
   icon.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(icon.svg);
   icon.base=icon.file.split('/').pop();
-  icon.index=normalize([group.name,icon.name,icon.file.slice(0,-4)].join(' '));
+  icon.index=normalize([group.name,icon.name,icon.file.slice(0,-4),icon.file.startsWith('custom/')?'自制':''].join(' '));
  }
  addCategory(group.id,group.name,group.icons.length,group.icons[0]);
  $('kind').add(new Option(group.name,group.name));
@@ -163,6 +163,7 @@ function showDetail(topic,icon){
  $('iconName').textContent=icon.name;
  $('filename').textContent=icon.base;
  $('iconTopic').textContent='Flex Remix / '+topic.name;
+ if($('creditLabel'))$('creditLabel').textContent=icon.file.startsWith('custom/')?'本站补充 · 原图标库':'Icons by';
  $('art').src=icon.src;
  $('download').href=icon.src;
  $('download').download=icon.base;

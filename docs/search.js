@@ -1,4 +1,5 @@
 const dict={
+ 互动消息:'interaction',消息互动:'interaction',向右箭头:'右箭头',箭头向右:'右箭头',三点:'更多',省略号:'更多',ellipsis:'更多',ai语音:'ai-voice',语音ai:'ai-voice',智能语音:'ai-voice',折叠屏:'foldable',折叠屏手机:'foldable',
  好友面性:"朋友·面性",好友线形:"朋友·线形",好友线性:"朋友·线形",朋友线性:"朋友·线形",朋友线形:"朋友·线形",朋友面性:"朋友·面性",线性:"线形",双人:"friends",
  游戏:'game gaming console controller joystick dice arcade',手柄:'controller gamepad game-pad joystick',游戏手柄:'controller gamepad game-pad joystick',
  智能:'ai artificial robot sparkle',人工智能:'ai artificial robot',生成:'generate spark magic wand',ai生成:'ai generate spark magic wand',闪光:'spark magic star',

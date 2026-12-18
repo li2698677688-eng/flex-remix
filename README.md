@@ -25,3 +25,19 @@ Icons by [Streamline](https://www.streamlinehq.com/)，采用 [CC BY 4.0](https:
 ## 自制补充图标
 
 「导航与操作」中的「朋友·面性」和「朋友·线形」为本站自绘的双人头像，均采用 14 × 14 画布。面性版适合导航选中态，线形版适合未选中态。两枚图标的文件名分别为 `friends-solid.svg` 和 `friends-line.svg`，可在图库搜索「朋友」找到。
+
+搜索「自制」可查看全部补充图标。下表对应缺图记录 #2 至 #8，文件位于 `docs/catalog.js` 的 `custom/` 命名空间。均使用 14 × 14 透明画布、纯黑图形和圆角端点，主轮廓宽 1.25，独立符号和声波宽 1.5–1.6。
+
+| 名称 | 分类 | SVG 文件名 | 用途 |
+| --- | --- | --- | --- |
+| 加号 | 消息与通知 | `add-plus.svg` | 添加会话或附件 |
+| 互动 | 消息与通知 | `interaction-chat-heart.svg` | 点赞、评论等互动提醒 |
+| 右箭头 | 导航与操作 | `arrow-right.svg` | 前往下一页 |
+| 更多 | 导航与操作 | `more-horizontal.svg` | 展开更多操作 |
+| 游戏手柄 | 游戏与成就 | `gamepad-controller.svg` | 游戏入口。表示无线连接时用原有的「无线游戏手柄」 |
+| AI 语音 | 人工智能与编程 | `ai-voice-wave.svg` | 智能语音输入或合成 |
+| 折叠手机 | 设备与网络 | `foldable-phone.svg` | 横向展开的折叠屏设备 |
+
+「互动」使用 Streamline 的 Chat Bubble Typing Oval 气泡轮廓，将圆点改为爱心。「AI 语音」使用 AI Generate Portrait Image Spark 的星芒，将人像改为声波。两枚改编图标在 SVG 的 `desc` 中保留了出处、改动和 CC BY 4.0 链接。其余五枚为本站绘制。
+
+验收时检查文件名唯一、按表中名称能搜索到图标、20 和 56 px 下图形完整，并核对复制和下载的内容均与 `svg` 字段一致。
